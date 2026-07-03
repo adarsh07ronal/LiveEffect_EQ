@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LiveEffect_EQ — Full Documentation</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #f78166;
+    --accent3: #3fb950;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --text3: #cdd9e5;
+    --tag-bg: #1f3447;
+    --code-bg: #0d1117;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; line-height: 1.7; }
+  nav { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 1200px; margin: auto; display: flex; align-items: center; gap: 4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-logo { font-weight: 700; color: var(--accent); font-size: 15px; padding: 14px 12px 14px 0; white-space: nowrap; border-right: 1px solid var(--border); margin-right: 8px; }
+  .tab-btn { background: none; border: none; color: var(--text2); font-size: 13px; padding: 14px 12px; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .page { display: none; max-width: 1100px; margin: auto; padding: 40px 20px 80px; }
+  .page.active { display: block; }
+  h1 { font-size: 2em; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  h2 { font-size: 1.4em; font-weight: 600; color: var(--text3); margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.1em; font-weight: 600; color: var(--accent4); margin: 28px 0 8px; }
+  h4 { font-size: .95em; font-weight: 600; color: var(--accent5); margin: 20px 0 6px; }
+  p { color: var(--text3); margin-bottom: 12px; }
+  .hero { background: linear-gradient(135deg, #1a2332 0%, #0d1117 100%); border: 1px solid var(--border); border-radius: 12px; padding: 36px; margin-bottom: 40px; }
+  .hero h1 { font-size: 2.2em; }
+  .hero p { font-size: 1.05em; color: var(--text2); max-width: 700px; margin-top: 8px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .badge { background: var(--tag-bg); color: var(--accent); border: 1px solid #1f6feb; border-radius: 20px; padding: 3px 12px; font-size: 12px; font-weight: 600; }
+  .badge.green { color: var(--accent3); border-color: #2ea043; background: #0d2818; }
+  .badge.orange { color: var(--accent5); border-color: #9e6a03; background: #271d08; }
+  .badge.purple { color: var(--accent4); border-color: #6e40c9; background: #1a1030; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .card h4 { margin-top: 0; }
+  .card p { font-size: 13px; color: var(--text2); margin-bottom: 0; }
+  .card .icon { font-size: 24px; margin-bottom: 10px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; overflow-x: auto; margin: 12px 0; font-size: 13px; line-height: 1.6; }
+  code { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+  pre code { color: #e6edf3; }
+  .kw { color: #ff7b72; }
+  .ty { color: #ffa657; }
+  .fn { color: #d2a8ff; }
+  .st { color: #a5d6ff; }
+  .cm { color: #8b949e; }
+  .nm { color: #79c0ff; }
+  .nu { color: #f78166; }
+  .file-block { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin: 24px 0; overflow: hidden; }
+  .file-header { background: var(--surface2); padding: 14px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+  .file-header .filename { font-family: monospace; font-size: 15px; font-weight: 700; color: var(--accent); }
+  .file-header .lang-tag { background: var(--tag-bg); color: var(--text2); border-radius: 4px; padding: 2px 8px; font-size: 11px; }
+  .file-body { padding: 20px; }
+  .symbol-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .symbol-table th { text-align: left; color: var(--text2); font-weight: 600; padding: 6px 12px; border-bottom: 1px solid var(--border); }
+  .symbol-table td { padding: 6px 12px; border-bottom: 1px solid #21262d; color: var(--text3); vertical-align: top; }
+  .symbol-table td:first-child { font-family: monospace; color: var(--accent5); white-space: nowrap; }
+  .symbol-table tr:last-child td { border-bottom: none; }
+  .sym-kind { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; margin-right: 4px; text-transform: uppercase; }
+  .sym-method { background: #0d2818; color: var(--accent3); }
+  .sym-field { background: #1a1030; color: var(--accent4); }
+  .sym-type { background: #1f3447; color: var(--accent); }
+  .diagram { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin: 16px 0; font-family: monospace; font-size: 13px; color: var(--text3); white-space: pre; overflow-x: auto; line-height: 1.5; }
+  .callout { border-left: 3px solid var(--accent); background: #1a2332; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; }
+  .callout.green { border-color: var(--accent3); background: #0d2818; }
+  .callout.orange { border-color: var(--accent5); background: #271d08; }
+  .callout.red { border-color: var(--accent2); background: #2a1518; }
+  .callout p { margin: 0; font-size: 14px; }
+  .analogy { background: #1a2a1a; border: 1px solid #2ea043; border-radius: 8px; padding: 18px; margin: 16px 0; }
+  .analogy .analogy-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent3); margin-bottom: 6px; }
+  .qa-block { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+  .qa-q { background: var(--surface2); padding: 12px 18px; font-weight: 600; color: var(--text); cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; }
+  .qa-q::after { content: '\25B8'; color: var(--text2); transition: transform .2s; }
+  .qa-q.open::after { transform: rotate(90deg); }
+  .qa-a { padding: 14px 18px; color: var(--text3); font-size: 14px; display: none; border-top: 1px solid var(--border); }
+  .qa-a.open { display: block; }
+  .flow { display: flex; flex-direction: column; gap: 0; margin: 16px 0; }
+  .flow-step { display: flex; gap: 16px; }
+  .flow-line { display: flex; flex-direction: column; align-items: center; }
+  .flow-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 4px; }
+  .flow-connector { width: 2px; background: var(--border); flex: 1; min-height: 20px; }
+  .flow-step:last-child .flow-connector { display: none; }
+  .flow-content { padding-bottom: 20px; }
+  .flow-content strong { color: var(--text); display: block; margin-bottom: 2px; }
+  .flow-content span { color: var(--text2); font-size: 13px; }
+  .compare-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  .compare-table th { background: var(--surface2); color: var(--text3); padding: 10px 14px; text-align: left; border: 1px solid var(--border); }
+  .compare-table td { padding: 9px 14px; border: 1px solid var(--border); color: var(--text3); vertical-align: top; }
+  .compare-table tr:hover td { background: #1a1f27; }
+  .yes { color: var(--accent3); }
+  .no { color: var(--accent2); }
+  .maybe { color: var(--accent5); }
+  a { color: var(--accent); }
+  ul, ol { padding-left: 22px; color: var(--text3); margin-bottom: 12px; }
+  li { margin-bottom: 4px; }
+  li code { background: var(--surface2); padding: 1px 5px; border-radius: 3px; font-size: 13px; color: var(--accent5); }
+  strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">&#127931; LiveEffect_EQ</div>
+    <button class="tab-btn active" onclick="showTab('overview',this)">Overview</button>
+    <button class="tab-btn" onclick="showTab('concepts',this)">Concepts &amp; Design</button>
+    <button class="tab-btn" onclick="showTab('files',this)">File Reference</button>
+    <button class="tab-btn" onclick="showTab('audiostack',this)">Audio Stack</button>
+    <button class="tab-btn" onclick="showTab('alternatives',this)">Alternatives</button>
+    <button class="tab-btn" onclick="showTab('interview',this)">Interview Prep</button>
+  </div>
+</nav>
+
+<!-- ===== TAB 1: OVERVIEW ===== -->
+<div id="tab-overview" class="page active">
+  <div class="hero">
+    <h1>LiveEffect_EQ</h1>
+    <p>A real-time, full-duplex audio equalizer for Android built on Google's Oboe library. Captures microphone audio, applies a three-band EQ and volume control in native C++, and routes it to the speaker with ultra-low latency &mdash; all in under ~600 lines of C++.</p>
+    <div class="badges">
+      <span class="badge">Android</span>
+      <span class="badge purple">C++ / JNI</span>
+      <span class="badge green">Oboe (AAudio / OpenSL ES)</span>
+      <span class="badge orange">Real-time DSP</span>
+    </div>
+  </div>
+
+  <h2>What does this project do?</h2>
+  <p>LiveEffect_EQ is a sample app in the <a href="https://github.com/google/oboe" target="_blank">Oboe</a> Android audio library tree (forked by adarsh07ronal). It demonstrates how to build a <strong>live audio effects processor</strong> that:</p>
+  <ul>
+    <li>Opens simultaneous <strong>recording (mic) + playback (speaker)</strong> streams &mdash; called <em>full duplex</em></li>
+    <li>Passes every audio frame through a <strong>3-band parametric EQ</strong> (bass / mid / treble) implemented in C++ using biquad IIR filters</li>
+    <li>Applies a <strong>software volume control</strong> before the EQ stage</li>
+    <li>Measures <strong>round-trip audio latency</strong> by injecting an impulse and timing its echo</li>
+    <li>Lets the user swap between <strong>AAudio and OpenSL ES</strong> at runtime</li>
+    <li>Runs audio in a foreground service so it survives the screen going off</li>
+  </ul>
+
+  <h2>Project at a Glance</h2>
+  <div class="card-grid">
+    <div class="card"><div class="icon">&#127897;</div><h4>Full-Duplex Audio</h4><p>Mic &#8594; C++ callback &#8594; Speaker. The core challenge is keeping both streams in sync.</p></div>
+    <div class="card"><div class="icon">&#127898;</div><h4>Three-Band EQ</h4><p>Bass (&lt;300 Hz), Mid (300&ndash;4000 Hz), Treble (&gt;4 kHz) using biquad IIR filters. Gain adjustable per band at runtime.</p></div>
+    <div class="card"><div class="icon">&#9201;</div><h4>Latency Measurement</h4><p>Injects a 128-sample impulse burst every 3s, detects it with energy analysis, reports round-trip latency in ms.</p></div>
+    <div class="card"><div class="icon">&#128266;</div><h4>Volume Control</h4><p>Pre-EQ linear gain applied per-sample across all channels. Simple multiply-by-scalar DSP.</p></div>
+    <div class="card"><div class="icon">&#128241;</div><h4>Android Service</h4><p>Foreground service keeps audio alive when UI goes to background &mdash; critical for music apps.</p></div>
+    <div class="card"><div class="icon">&#128268;</div><h4>JNI Bridge</h4><p>Java UI talks to C++ engine through a thin JNI layer. ~15 native function bindings.</p></div>
+  </div>
+
+  <h2>High-Level Architecture</h2>
+  <div class="diagram">
++--------------------------------- Android App Process -----------------------------------+
+|                                                                                          |
+|  +------------------+   JNI calls   +----------------------------------------------+   |
+|  |   MainActivity   | ------------> |         LiveEffectEngine (C++)               |   |
+|  |    (Java UI)     |               |                                              |   |
+|  |  - EQ sliders    |               |  openStreams() / closeStreams()               |   |
+|  |  - Volume bar    |               |  setEffectOn()  setAudioApi()                |   |
+|  |  - Mode toggle   |               |  setLowGain() / setMidGain() / setHighGain() |   |
+|  +------------------+               +---------------------+------------------------+   |
+|                                                           | owns                        |
+|  +--------------------------------------------------------v--------------------------+  |
+|  |                  FullDuplexPass (oboe::FullDuplexStream)                          |  |
+|  |                                                                                   |  |
+|  |  onBothStreamsReady(inputData, outputData, numFrames)                             |  |
+|  |        |                                                                          |  |
+|  |        +--[EQ mode]---> VolumeController::process()                              |  |
+|  |        |                Equalizer::process() per sample                          |  |
+|  |        |                  +-- BiquadFilter(low-pass  300Hz)                      |  |
+|  |        |                  +-- BiquadFilter(high-pass 4kHz)                       |  |
+|  |        |                  +-- mix 3 bands x gain                                 |  |
+|  |        |                                                                          |  |
+|  |        +--[Latency mode]--> LatencyMeasurer::process()                           |  |
+|  |                             inject impulse -> detect echo -> report ms           |  |
+|  +-----------------------------------------------------------------------------------+  |
+|                                                                                          |
+|  +--------------------------+          +---------------------------+                    |
+|  |  Oboe Input Stream       |          |  Oboe Output Stream       |                   |
+|  |  (AAudio or OpenSL ES)   |          |  (AAudio or OpenSL ES)    |                   |
+|  |  Mic -> float32 PCM      |          |  float32 PCM -> Speaker   |                   |
+|  +--------------------------+          +---------------------------+                    |
++------------------------------------------------------------------------------------------+
+  </div>
+
+  <h2>Repo Layout</h2>
+  <pre><code>LiveEffect_EQ/ (fork of google/oboe)
++-- samples/
+|   +-- LiveEffect_EQ/                  &lt;-- the project we document
+|       +-- src/main/
+|           +-- cpp/
+|           |   +-- BiquadFilter.h/.cpp      -- IIR filter math
+|           |   +-- Equalizer.h/.cpp         -- 3-band EQ logic
+|           |   +-- FullDuplexPass.h/.cpp    -- audio callback glue
+|           |   +-- LatencyMeasurer.h/.cpp   -- latency probe
+|           |   +-- LiveEffectEngine.h/.cpp  -- stream lifecycle
+|           |   +-- VolumeController.h/.cpp  -- pre-EQ volume
+|           |   +-- jni_bridge.cpp           -- Java &lt;-&gt; C++ bridge
+|           |   +-- CMakeLists.txt
+|           +-- java/.../liveeffecteq/
+|               +-- MainActivity.java
+|               +-- LiveEffectEngine.java
+|               +-- DuplexStreamForegroundService.java
++-- include/oboe/                       -- Oboe headers (library)</code></pre>
+
+  <h2>Data Flow (one audio callback)</h2>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><strong>Mic hardware &#8594; Oboe Input Stream buffer</strong><span>Hardware DMA fills a ring buffer. Oboe wakes the callback when data is ready.</span></div></div>
+    <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><strong>onBothStreamsReady() fires</strong><span>Called on a high-priority audio thread. Must never block or allocate memory.</span></div></div>
+    <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><strong>Cast buffers to float*</strong><span>Oboe streams are configured as FLOAT format; buffer is raw bytes cast to float*.</span></div></div>
+    <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><strong>VolumeController::process()</strong><span>Multiply every sample by mVolume. Simple linear gain. O(N).</span></div></div>
+    <div class="flow-step"><div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div><div class="flow-content"><strong>Equalizer::process() per sample</strong><span>Run the 3-band filter split, multiply by band gains, sum back to one value.</span></div></div>
+    <div class="flow-step"><div class="flow-line"><div class="flow-dot" style="background:var(--accent3)"></div><div class="flow-connector"></div></div><div class="flow-content"><strong>Write to output buffer &#8594; Speaker</strong><span>Oboe drains the output buffer through the hardware. Listener hears processed audio.</span></div></div>
+  </div>
+</div>
+
+<!-- ===== TAB 2: CONCEPTS ===== -->
+<div id="tab-concepts" class="page">
+  <h1>Concepts &amp; Design Patterns</h1>
+  <p>Everything used in this project &mdash; explained from first principles with analogies for fast recall.</p>
+
+  <h2>1. Full-Duplex Audio</h2>
+  <p><strong>Definition:</strong> Simultaneously reading from an input stream (mic) and writing to an output stream (speaker).</p>
+  <div class="analogy"><div class="analogy-label">Analogy</div><p>A walkie-talkie is half-duplex (take turns). A phone call is full-duplex (both sides speak at once). Full-duplex audio is a phone call &mdash; mic and speaker are active simultaneously in the same callback.</p></div>
+  <p>The problem: both streams have different startup times (mic needs to charge its circuit). Oboe's <code>FullDuplexStream</code> solves this with a 3-phase sync protocol:</p>
+  <ul>
+    <li><strong>Phase 1 (draining):</strong> Drain input faster than output requests. Burns off the head-start the mic has.</li>
+    <li><strong>Phase 2 (skipping):</strong> Skip one read cycle to let the input buffer fill back up.</li>
+    <li><strong>Phase 3 (steady state):</strong> Both streams in lock-step. Output stays full, input stays near-empty.</li>
+  </ul>
+
+  <h2>2. Biquad IIR Filter</h2>
+  <p>The mathematical heart of the EQ. A biquad (bi=two, quad=quadratic) is a <strong>second-order Infinite Impulse Response (IIR) digital filter</strong>.</p>
+  <h4>Transfer Function (z-domain)</h4>
+  <pre><code>        b0 + b1*z^-1 + b2*z^-2
+H(z) = -------------------------
+        1  + a1*z^-1 + a2*z^-2</code></pre>
+  <h4>Time Domain &mdash; Direct Form II Transposed (what the code computes)</h4>
+  <pre><code><span class="cm">// Each sample:</span>
+<span class="ty">float</span> output = b0 * input + z1;
+z1 = b1 * input - a1 * output + z2;
+z2 = b2 * input - a2 * output;</code></pre>
+  <div class="analogy"><div class="analogy-label">Analogy</div><p>A biquad is like a tiny echo chamber with exactly 2 memory slots (z1, z2). Each new sample goes in, mixes with remembered past samples, and comes out shaped. The coefficients (b0,b1,b2,a1,a2) are the "recipe" determining which frequencies pass through.</p></div>
+  <h4>Low-pass Coefficient Formulas (Audio EQ Cookbook)</h4>
+  <pre><code>omega = 2 * PI * cutoff / sampleRate
+alpha = sin(omega) / (2 * Q)
+
+b0 = (1 - cos(omega)) / 2
+b1 =  1 - cos(omega)
+b2 = (1 - cos(omega)) / 2
+a0 =  1 + alpha
+a1 = -2 * cos(omega)
+a2 =  1 - alpha
+<span class="cm">// All divided by a0 to normalize</span></code></pre>
+  <p><strong>Q factor</strong> = Quality factor. Controls bandwidth / resonance. High Q = narrow, peaky. Low Q = wide, gentle. Q = 0.707 (1/&radic;2) = maximally flat (Butterworth response).</p>
+
+  <h2>3. Three-Band EQ Design</h2>
+  <p>Band-splitting technique: split signal into frequency regions, scale each, sum:</p>
+  <div class="diagram">
+              +--- LPF (300Hz)  ----> x lowGain  --+
+              |                                     |
+input --------+--- mid = in - low - high  x midGain -+---> output
+              |                                     |
+              +--- HPF (4kHz)  ----> x highGain  --+
+  </div>
+  <p>Only <strong>2 filters</strong> create 3 bands. Mid = input &minus; low &minus; high (complement filter design).</p>
+  <div class="callout green"><p><strong>Why clever:</strong> No bandpass filter needed. The mid band is "everything the LPF and HPF don't handle" &mdash; computed by subtraction for free.</p></div>
+
+  <h2>4. Design Patterns</h2>
+
+  <h3>Observer / Callback</h3>
+  <p>Oboe's <code>AudioStreamCallback</code> is the classic observer pattern. The audio thread calls your method when data is ready.</p>
+  <pre><code><span class="kw">class</span> <span class="ty">LiveEffectEngine</span> : <span class="kw">public</span> <span class="ty">oboe::AudioStreamCallback</span> {
+    <span class="fn">onAudioReady</span>(...);
+    <span class="fn">onErrorBeforeClose</span>(...);
+    <span class="fn">onErrorAfterClose</span>(...); <span class="cm">// reconnect on device change</span>
+};</code></pre>
+
+  <h3>Builder Pattern (Oboe StreamBuilder)</h3>
+  <pre><code><span class="ty">AudioStreamBuilder</span> builder;
+builder.<span class="fn">setDirection</span>(<span class="nm">Direction::Input</span>)
+       .<span class="fn">setFormat</span>(<span class="nm">AudioFormat::Float</span>)
+       .<span class="fn">setSampleRate</span>(<span class="nu">48000</span>)
+       .<span class="fn">setPerformanceMode</span>(<span class="nm">PerformanceMode::LowLatency</span>)
+       .<span class="fn">setSharingMode</span>(<span class="nm">SharingMode::Exclusive</span>)
+       .<span class="fn">openStream</span>(mRecordingStream);</code></pre>
+
+  <h3>Singleton Engine</h3>
+  <p>C++ engine created once via JNI, stored as a raw pointer (<code>engineHandle</code>) on the Java side. One engine manages the entire audio lifecycle.</p>
+
+  <h3>Strategy Pattern</h3>
+  <p><code>FullDuplexPass::onBothStreamsReady()</code> switches behavior based on <code>mLatencyMode</code> &mdash; inline strategy selecting which processing path to apply.</p>
+
+  <h3>Dependency Injection</h3>
+  <p><code>FullDuplexPass</code> receives a <code>VolumeController*</code> via <code>setVolumeController()</code> rather than creating one itself. Makes VolumeController independently testable.</p>
+
+  <h3>JNI Adapter</h3>
+  <p><code>jni_bridge.cpp</code> acts as an Adapter between Java's type system and C++'s engine &mdash; translates <code>jlong</code> handles, <code>jfloat</code>, <code>jboolean</code> to C++ types.</p>
+
+  <h2>5. Real-Time Audio Rules</h2>
+  <div class="callout red"><p><strong>The Golden Rule:</strong> The audio callback must NEVER block. No mutexes, no memory allocation, no disk I/O, no system calls. Any delay causes an audio glitch (audible pop/crackle).</p></div>
+  <ul>
+    <li>All DSP uses only stack-allocated state and pre-allocated member variables.</li>
+    <li><code>LatencyMeasurer</code> uses <code>std::atomic&lt;bool&gt;</code> for thread-safe flag without a mutex.</li>
+    <li>Mode switching happens outside the callback via engine methods.</li>
+  </ul>
+
+  <h2>6. Exclusive vs Shared Mode</h2>
+  <table class="compare-table">
+    <tr><th>Mode</th><th>Latency</th><th>Other apps can play</th><th>Use case</th></tr>
+    <tr><td><strong>Exclusive</strong> (requested here)</td><td class="yes">~2&ndash;5 ms</td><td class="no">No</td><td>Live performance, monitoring</td></tr>
+    <tr><td><strong>Shared</strong> (fallback)</td><td class="maybe">~20&ndash;50 ms</td><td class="yes">Yes</td><td>Background music, notifications</td></tr>
+  </table>
+
+  <h2>7. AAudio vs OpenSL ES</h2>
+  <table class="compare-table">
+    <tr><th>Feature</th><th>AAudio (API 26+)</th><th>OpenSL ES (API 9+)</th></tr>
+    <tr><td>Latency</td><td class="yes">~2&ndash;5 ms</td><td class="maybe">~10&ndash;20 ms</td></tr>
+    <tr><td>API style</td><td class="yes">Modern C</td><td class="no">Complex callback objects</td></tr>
+    <tr><td>Device selection</td><td class="yes">Yes</td><td class="no">No</td></tr>
+    <tr><td>Compatibility</td><td class="maybe">Android 8.0+</td><td class="yes">Android 2.3+</td></tr>
+    <tr><td>Exclusive mode</td><td class="yes">Yes</td><td class="no">No</td></tr>
+  </table>
+</div>
+
+<!-- ===== TAB 3: FILE REFERENCE ===== -->
+<div id="tab-files" class="page">
+  <h1>File-by-File Reference</h1>
+  <p>Every file documented: purpose, types, constants, loops, and methods.</p>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">BiquadFilter.h / BiquadFilter.cpp</span><span class="lang-tag">C++</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Second-order IIR (biquad) digital filter. Supports low-pass and high-pass configurations. The workhorse of the EQ system.</p>
+      <h4>Class</h4>
+      <table class="symbol-table">
+        <tr><th>Symbol</th><th>Kind</th><th>Description</th></tr>
+        <tr><td>BiquadFilter</td><td><span class="sym-kind sym-type">class</span></td><td>Stateful biquad filter. One instance per filter band.</td></tr>
+      </table>
+      <h4>Private Members</h4>
+      <table class="symbol-table">
+        <tr><th>Name</th><th>Type</th><th>Role</th></tr>
+        <tr><td>b0, b1, b2</td><td>float</td><td>Feed-forward coefficients (numerator of H(z))</td></tr>
+        <tr><td>a1, a2</td><td>float</td><td>Feed-back coefficients (denominator, a0 normalized to 1)</td></tr>
+        <tr><td>z1, z2</td><td>float</td><td>Delay line state &mdash; the filter's "memory" between samples</td></tr>
+      </table>
+      <h4>Public Methods</h4>
+      <table class="symbol-table">
+        <tr><th>Signature</th><th>Description</th></tr>
+        <tr><td>setLowPass(float sr, float cutoff, float Q)</td><td>Compute low-pass coefficients (Audio EQ Cookbook)</td></tr>
+        <tr><td>setHighPass(float sr, float cutoff, float Q)</td><td>Same but for high-pass (complementary signs)</td></tr>
+        <tr><td>process(float input) &rarr; float</td><td>Run one sample through filter, update z1/z2</td></tr>
+      </table>
+      <h4>Private Methods</h4>
+      <table class="symbol-table">
+        <tr><th>Signature</th><th>Description</th></tr>
+        <tr><td>setCoefficients(A0, B0, B1, B2, A1, A2)</td><td>Normalizes coefficients by dividing by A0</td></tr>
+      </table>
+      <h4>process() implementation</h4>
+      <pre><code><span class="ty">float</span> output = b0 * input + z1;
+z1 = b1 * input - a1 * output + z2;
+z2 = b2 * input - a2 * output;
+<span class="kw">return</span> output; <span class="cm">// Direct Form II Transposed</span></code></pre>
+      <div class="callout"><p><strong>No loops in process().</strong> Processes one sample at a time. The loop is in the caller (Equalizer). Idiomatic DSP: one filter object, called per-sample.</p></div>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">Equalizer.h / Equalizer.cpp</span><span class="lang-tag">C++</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Three-band audio equalizer. Wraps two BiquadFilter instances and implements band-splitting gain control.</p>
+      <h4>Private Members</h4>
+      <table class="symbol-table">
+        <tr><th>Name</th><th>Type</th><th>Default</th><th>Role</th></tr>
+        <tr><td>low</td><td>BiquadFilter</td><td>&mdash;</td><td>Low-pass filter (cutoff 300 Hz)</td></tr>
+        <tr><td>high</td><td>BiquadFilter</td><td>&mdash;</td><td>High-pass filter (cutoff 4000 Hz)</td></tr>
+        <tr><td>mLowGain</td><td>float</td><td>2.0f</td><td>Gain multiplier for bass band</td></tr>
+        <tr><td>mMidGain</td><td>float</td><td>0.5f</td><td>Gain multiplier for mid band</td></tr>
+        <tr><td>mHighGain</td><td>float</td><td>1.5f</td><td>Gain multiplier for treble band</td></tr>
+      </table>
+      <h4>Constants</h4>
+      <table class="symbol-table">
+        <tr><th>Value</th><th>Role</th></tr>
+        <tr><td>300 Hz</td><td>Low/mid crossover (LPF cutoff)</td></tr>
+        <tr><td>4000 Hz</td><td>Mid/high crossover (HPF cutoff)</td></tr>
+      </table>
+      <h4>Public Methods</h4>
+      <table class="symbol-table">
+        <tr><th>Signature</th><th>Description</th></tr>
+        <tr><td>init(int sampleRate)</td><td>Set up LPF at 300Hz and HPF at 4000Hz</td></tr>
+        <tr><td>process(float sample) &rarr; float</td><td>Band-split, apply gains, sum. Called per-sample.</td></tr>
+        <tr><td>setLowGain / setMidGain / setHighGain(float)</td><td>Runtime gain update</td></tr>
+      </table>
+      <h4>process() logic</h4>
+      <pre><code><span class="ty">float</span> lowBand  = low.<span class="fn">process</span>(sample);
+<span class="ty">float</span> highBand = high.<span class="fn">process</span>(sample);
+<span class="ty">float</span> midBand  = sample - lowBand - highBand;
+<span class="kw">return</span> lowBand * mLowGain + midBand * mMidGain + highBand * mHighGain;</code></pre>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">VolumeController.h / VolumeController.cpp</span><span class="lang-tag">C++</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Applies linear gain to an audio buffer in-place, across all channels.</p>
+      <h4>Members &amp; Methods</h4>
+      <table class="symbol-table">
+        <tr><th>Name</th><th>Type</th><th>Default</th><th>Role</th></tr>
+        <tr><td>mVolume</td><td>float</td><td>1.0f</td><td>Linear scale. 0=silence, 1=unity, 2=double amplitude.</td></tr>
+        <tr><td>setVolume(float)</td><td>void</td><td>&mdash;</td><td>Store new volume</td></tr>
+        <tr><td>getVolume() const</td><td>float</td><td>&mdash;</td><td>Return mVolume</td></tr>
+        <tr><td>process(float* buf, int32_t frames, int32_t ch)</td><td>void</td><td>&mdash;</td><td>Multiply all samples by mVolume</td></tr>
+      </table>
+      <h4>The Loop</h4>
+      <pre><code><span class="ty">int32_t</span> numSamples = numFrames * numChannels;
+<span class="kw">for</span> (<span class="ty">int32_t</span> i = <span class="nu">0</span>; i &lt; numSamples; i++) {
+    buffer[i] *= mVolume; <span class="cm">// in-place multiply</span>
+}</code></pre>
+      <div class="callout"><p><strong>int32_t</strong> from &lt;cstdint&gt; &mdash; guaranteed 32-bit on all platforms. Critical in audio where frame counts must match hardware exactly.</p></div>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">FullDuplexPass.h / FullDuplexPass.cpp</span><span class="lang-tag">C++</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Audio callback glue. Inherits <code>oboe::FullDuplexStream</code>, receives synchronized input+output buffers, routes through EQ or latency measurer.</p>
+      <pre><code><span class="kw">class</span> <span class="ty">FullDuplexPass</span> : <span class="kw">public</span> <span class="ty">oboe::FullDuplexStream</span> { ... };</code></pre>
+      <h4>Members</h4>
+      <table class="symbol-table">
+        <tr><th>Name</th><th>Type</th><th>Role</th></tr>
+        <tr><td>mEqualizer</td><td>Equalizer</td><td>3-band EQ processor</td></tr>
+        <tr><td>mLatencyMeasurer</td><td>LatencyMeasurer</td><td>Impulse-based latency probe</td></tr>
+        <tr><td>mVolumeController</td><td>VolumeController*</td><td>Injected pre-EQ volume scaler</td></tr>
+        <tr><td>mLatencyMode</td><td>bool</td><td>true=latency mode, false=EQ mode</td></tr>
+      </table>
+      <h4>onBothStreamsReady() &mdash; main loop</h4>
+      <pre><code><span class="ty">int32_t</span> samplesToProcess = std::<span class="fn">min</span>(numInputFrames, numOutputFrames) * inChannels;
+
+<span class="kw">if</span> (!mLatencyMode) {
+    mVolumeController-&gt;<span class="fn">process</span>(...);
+    <span class="kw">for</span> (<span class="ty">int32_t</span> i = <span class="nu">0</span>; i &lt; samplesToProcess; i++) {
+        out[i] = mEqualizer.<span class="fn">process</span>(in[i]); <span class="cm">// per-sample EQ</span>
+    }
+} <span class="kw">else</span> {
+    mLatencyMeasurer.<span class="fn">process</span>(out, in, samplesToProcess);
+}
+<span class="kw">return</span> <span class="nm">oboe::DataCallbackResult::Continue</span>;</code></pre>
+      <p>For stereo 48kHz with 256-frame burst: 512 iterations per callback (~5ms window).</p>
+      <h4>Setter Methods</h4>
+      <table class="symbol-table">
+        <tr><th>Method</th><th>Action</th></tr>
+        <tr><td>setVolumeController(VolumeController*)</td><td>Inject dependency</td></tr>
+        <tr><td>setLowGain/setMidGain/setHighGain(float)</td><td>Forward to mEqualizer</td></tr>
+        <tr><td>setLatencyMode(bool)</td><td>Toggle processing mode</td></tr>
+        <tr><td>initEqualizer(int sampleRate)</td><td>Call mEqualizer.init()</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">LatencyMeasurer.h / LatencyMeasurer.cpp</span><span class="lang-tag">C++</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Measures audio round-trip latency by injecting an impulse and detecting its echo.</p>
+      <h4>Members</h4>
+      <table class="symbol-table">
+        <tr><th>Name</th><th>Type</th><th>Role</th></tr>
+        <tr><td>mEnabled</td><td>std::atomic&lt;bool&gt;</td><td>Thread-safe on/off flag</td></tr>
+        <tr><td>mSendFrame</td><td>int32_t</td><td>Frame count when impulse was sent</td></tr>
+        <tr><td>mDetectFrame</td><td>int32_t</td><td>Frame count when echo was detected</td></tr>
+        <tr><td>mLastInjectFrame</td><td>int32_t</td><td>Prevents overlapping injections</td></tr>
+        <tr><td>mTotalFrames</td><td>int32_t</td><td>Running frame counter (timestamp)</td></tr>
+      </table>
+      <h4>Constants</h4>
+      <table class="symbol-table">
+        <tr><th>Value</th><th>Role</th></tr>
+        <tr><td>128 samples</td><td>Impulse burst length</td></tr>
+        <tr><td>3 s (144000 frames at 48kHz)</td><td>Injection interval</td></tr>
+        <tr><td>10 ms</td><td>Skip window post-injection (avoid direct bleed)</td></tr>
+        <tr><td>32 samples</td><td>Energy window size for detection</td></tr>
+        <tr><td>0.02f</td><td>Energy threshold for echo detection</td></tr>
+        <tr><td>10&ndash;200 ms</td><td>Valid latency range</td></tr>
+        <tr><td>2 s</td><td>Detection timeout</td></tr>
+        <tr><td>48000 Hz</td><td>Hard-coded reference rate for ms conversion</td></tr>
+      </table>
+      <h4>Loops</h4>
+      <pre><code><span class="cm">// Injection loop</span>
+<span class="ty">int</span> burst = std::<span class="fn">min</span>(<span class="nu">128</span>, numSamples);
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; burst; i++) outputData[i] = <span class="nu">1.0f</span>;
+
+<span class="cm">// Detection loop (nested)</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = skip; i &lt; numSamples - <span class="nu">32</span>; i++) {
+    <span class="ty">float</span> energy = <span class="nu">0.0f</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> j = <span class="nu">0</span>; j &lt; <span class="nu">32</span>; j++) energy += inputData[i+j] * inputData[i+j];
+    <span class="kw">if</span> (energy &gt; <span class="nu">0.02f</span>) { <span class="cm">/* echo found */</span> <span class="kw">break</span>; }
+}
+
+<span class="cm">// getLatencyMs()</span>
+<span class="kw">return</span> (mDetectFrame - mSendFrame) * <span class="nu">1000.0f</span> / <span class="nu">48000.0f</span>;</code></pre>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">LiveEffectEngine.h / LiveEffectEngine.cpp</span><span class="lang-tag">C++</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Top-level audio engine. Owns Oboe streams, FullDuplexPass, and VolumeController. Manages stream lifecycle and device selection.</p>
+      <pre><code><span class="kw">class</span> <span class="ty">LiveEffectEngine</span> : <span class="kw">public</span> <span class="ty">oboe::AudioStreamCallback</span> { ... };</code></pre>
+      <h4>Members</h4>
+      <table class="symbol-table">
+        <tr><th>Name</th><th>Type</th><th>Role</th></tr>
+        <tr><td>mRecordingStream</td><td>shared_ptr&lt;oboe::AudioStream&gt;</td><td>Mic input stream</td></tr>
+        <tr><td>mPlaybackStream</td><td>shared_ptr&lt;oboe::AudioStream&gt;</td><td>Speaker output stream</td></tr>
+        <tr><td>mFullDuplexPass</td><td>FullDuplexPass</td><td>Callback handler + DSP chain</td></tr>
+        <tr><td>mVolumeController</td><td>VolumeController</td><td>Pre-EQ volume</td></tr>
+        <tr><td>mRecordingDeviceId</td><td>int32_t</td><td>Android audio device ID for mic</td></tr>
+        <tr><td>mPlaybackDeviceId</td><td>int32_t</td><td>Android audio device ID for speaker</td></tr>
+        <tr><td>mSampleRate</td><td>int32_t</td><td>Negotiated sample rate (from playback stream)</td></tr>
+        <tr><td>mAudioApi</td><td>oboe::AudioApi</td><td>AAudio or OpenSL ES</td></tr>
+        <tr><td>mIsEffectOn</td><td>bool</td><td>Whether streams are open/running</td></tr>
+      </table>
+      <h4>Key Methods</h4>
+      <table class="symbol-table">
+        <tr><th>Method</th><th>Description</th></tr>
+        <tr><td>setEffectOn(bool)</td><td>Opens or closes both streams</td></tr>
+        <tr><td>openStreams()</td><td>Build playback stream first, read its sample rate, build recording at matching rate</td></tr>
+        <tr><td>closeStreams()</td><td>Stop and close both streams in safe order</td></tr>
+        <tr><td>onErrorAfterClose()</td><td>Restarts streams on device disconnect (e.g., headphones unplugged)</td></tr>
+        <tr><td>setAudioApi(oboe::AudioApi)</td><td>Store choice; applies on next stream open</td></tr>
+        <tr><td>isAAudioRecommended()</td><td>Returns true if device API &ge;27</td></tr>
+      </table>
+      <h4>Stream Opening Pattern</h4>
+      <pre><code><span class="cm">// 1. Open playback first to get sample rate</span>
+playBuilder.<span class="fn">setPerformanceMode</span>(<span class="nm">LowLatency</span>)
+           .<span class="fn">setSharingMode</span>(<span class="nm">Exclusive</span>)
+           .<span class="fn">openStream</span>(mPlaybackStream);
+mSampleRate = mPlaybackStream-&gt;<span class="fn">getSampleRate</span>();
+
+<span class="cm">// 2. Open recording at the SAME sample rate</span>
+recBuilder.<span class="fn">setSampleRate</span>(mSampleRate).<span class="fn">openStream</span>(mRecordingStream);
+
+<span class="cm">// 3. Hand both to FullDuplexPass</span>
+mFullDuplexPass.<span class="fn">setSharedInputStream</span>(mRecordingStream);
+mFullDuplexPass.<span class="fn">setSharedOutputStream</span>(mPlaybackStream);
+mFullDuplexPass.<span class="fn">start</span>();</code></pre>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">jni_bridge.cpp</span><span class="lang-tag">C++ / JNI</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Adapter layer between Java and C++. Maps Java method calls to C++ engine methods via a <code>jlong</code> handle.</p>
+      <h4>Naming Convention</h4>
+      <pre><code><span class="cm">// Java: com.google.oboe.samples.liveeffecteq.LiveEffectEngine.create()</span>
+<span class="kw">extern</span> <span class="st">"C"</span> JNIEXPORT <span class="ty">jlong</span> JNICALL
+<span class="fn">Java_com_google_oboe_samples_liveeffecteq_LiveEffectEngine_create</span>(
+    <span class="ty">JNIEnv</span>* env, <span class="ty">jobject</span> thiz) {
+    <span class="kw">auto</span>* engine = <span class="kw">new</span> <span class="ty">LiveEffectEngine</span>();
+    <span class="kw">return</span> <span class="kw">reinterpret_cast</span>&lt;<span class="ty">jlong</span>&gt;(engine);
+}</code></pre>
+      <h4>All JNI Bindings</h4>
+      <table class="symbol-table">
+        <tr><th>JNI Suffix</th><th>Java Method</th><th>C++ Action</th></tr>
+        <tr><td>_create</td><td>create()</td><td>new LiveEffectEngine(); return as jlong</td></tr>
+        <tr><td>_delete</td><td>delete(jlong)</td><td>delete (LiveEffectEngine*)handle</td></tr>
+        <tr><td>_setEffectOn</td><td>setEffectOn(boolean)</td><td>engine&rarr;setEffectOn()</td></tr>
+        <tr><td>_setRecordingDeviceId</td><td>setRecordingDeviceId(int)</td><td>engine&rarr;setRecordingDeviceId()</td></tr>
+        <tr><td>_setPlaybackDeviceId</td><td>setPlaybackDeviceId(int)</td><td>engine&rarr;setPlaybackDeviceId()</td></tr>
+        <tr><td>_setAPI</td><td>setAPI(int)</td><td>engine&rarr;setAudioApi()</td></tr>
+        <tr><td>_isAAudioRecommended</td><td>isAAudioRecommended()</td><td>engine&rarr;isAAudioRecommended()</td></tr>
+        <tr><td>_native_1setDefaultStreamValues</td><td>native_setDefaultStreamValues(int,int)</td><td>oboe::DefaultStreamValues::SampleRate = ...</td></tr>
+        <tr><td>_setLowGain/_setMidGain/_setHighGain</td><td>setLowGain/Mid/HighGain(float)</td><td>engine&rarr;setLowGain/Mid/HighGain()</td></tr>
+        <tr><td>_setLatencyMode</td><td>setLatencyMode(boolean)</td><td>engine&rarr;setLatencyMode()</td></tr>
+        <tr><td>_setVolume</td><td>setVolume(float)</td><td>engine&rarr;setVolume()</td></tr>
+      </table>
+      <div class="callout orange"><p><strong>Why jlong for the handle?</strong> Java has no pointers. We cast the C++ pointer to <code>jlong</code> (64-bit int), pass it to Java, and cast back on every JNI call. Standard pattern for long-lived native objects in Android.</p></div>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">LiveEffectEngine.java</span><span class="lang-tag">Java</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Java-side JNI wrapper. Declares <code>native</code> methods, loads the shared library, exposes a clean Java API to MainActivity.</p>
+      <pre><code><span class="kw">static</span> {
+    System.<span class="fn">loadLibrary</span>(<span class="st">"liveeffecteq"</span>); <span class="cm">// loads .so built by CMake</span>
+}</code></pre>
+      <p>All methods listed in jni_bridge table above are declared here as <code>native</code>. The <code>long</code> handle is always passed as first argument after the implicit object reference.</p>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">MainActivity.java</span><span class="lang-tag">Java</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Android Activity (UI). Handles permissions, device spinners, EQ sliders, volume seekbar, mode toggle, and effect on/off button.</p>
+      <h4>Key Fields</h4>
+      <table class="symbol-table">
+        <tr><th>Field</th><th>Type</th><th>Role</th></tr>
+        <tr><td>mEngineHandle</td><td>long</td><td>C++ engine pointer</td></tr>
+        <tr><td>mAudioManager</td><td>AudioManager</td><td>Queries device sample rate and frames-per-burst</td></tr>
+        <tr><td>mRecordingDeviceSpinner</td><td>Spinner</td><td>Device selection UI (API 23+)</td></tr>
+        <tr><td>mLatencyModeToggle</td><td>ToggleButton</td><td>EQ vs latency mode</td></tr>
+      </table>
+      <h4>Mode Switch</h4>
+      <pre><code><span class="cm">// When latency mode toggled on:</span>
+eqControls.<span class="fn">setAlpha</span>(<span class="nu">0.4f</span>);    <span class="cm">// dim EQ UI</span>
+eqControls.<span class="fn">setEnabled</span>(<span class="kw">false</span>);
+LiveEffectEngine.<span class="fn">setLatencyMode</span>(mEngineHandle, <span class="kw">true</span>);</code></pre>
+    </div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="filename">DuplexStreamForegroundService.java</span><span class="lang-tag">Java</span></div>
+    <div class="file-body">
+      <p><strong>Purpose:</strong> Android Foreground Service that keeps audio processing alive when the app is backgrounded.</p>
+      <div class="callout"><p><strong>Why a Foreground Service?</strong> Android kills background processes aggressively. A Foreground Service shows a persistent notification (required by policy) and prevents the OS from killing the process. Without it, audio stops when the user locks the phone.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 4: AUDIO STACK ===== -->
+<div id="tab-audiostack" class="page">
+  <h1>Audio Stack Deep Dive</h1>
+  <p>From microphone hardware to your speaker &mdash; every layer explained.</p>
+
+  <h2>The Complete Android Audio Stack</h2>
+  <div class="diagram">
++===========================================================+
+|                   APPLICATION LAYER                        |
+|   MainActivity.java ---> LiveEffectEngine.java            |
+|        (UI: sliders, buttons, permissions)                 |
++===========================================================+
+|                      JNI LAYER                             |
+|   jni_bridge.cpp  (Java &lt;--&gt; C++ translation)            |
++===========================================================+
+|              OBOE ABSTRACTION LAYER (C++)                  |
+|   LiveEffectEngine ---> FullDuplexPass                    |
+|   FullDuplexStream (sync protocol, callback dispatch)     |
++===========================================================+
+|           DSP LAYER (runs in audio callback)               |
+|   VolumeController ---> Equalizer                         |
+|     +-- BiquadFilter (LPF 300Hz)                         |
+|     +-- BiquadFilter (HPF 4kHz)                          |
+|   LatencyMeasurer (alternate mode)                        |
++===========================================================+
+|              ANDROID AUDIO API LAYER                       |
+|   AAudio (API 26+)    or    OpenSL ES (API 9+)            |
++===========================================================+
+|           ANDROID AUDIO FRAMEWORK (Java/C++)               |
+|   AudioFlinger (mixer daemon) + AudioPolicyManager         |
++===========================================================+
+|                 AUDIO HAL (C)                              |
+|   Hardware Abstraction Layer -- OEM-specific               |
++===========================================================+
+|              LINUX KERNEL / ALSA / ASoC                    |
+|   DMA ring buffers, IRQ-driven hardware transfer          |
++===========================================================+
+|                    HARDWARE                                |
+|   Microphone --ADC-- DSP --DAC-- Speaker/Headphone        |
++===========================================================+
+  </div>
+
+  <h2>Layer-by-Layer Explanation</h2>
+
+  <h3>1. Hardware &amp; ALSA</h3>
+  <p>The microphone converts air pressure waves into electrical voltage. An <strong>ADC (Analog-to-Digital Converter)</strong> samples that voltage 48,000 times per second (48 kHz) and stores each as a 32-bit float. Linux's <strong>ALSA</strong> (Advanced Linux Sound Architecture) driver manages this via DMA &mdash; the CPU doesn't manually copy samples; hardware writes directly to memory.</p>
+  <div class="analogy"><div class="analogy-label">Analogy</div><p>The mic + ADC is like a stenographer writing down spoken words as fast as they're said. ALSA is the notebook they write into. Your app reads from the notebook.</p></div>
+
+  <h3>2. Audio HAL</h3>
+  <p>The Hardware Abstraction Layer is OEM-written C code bridging ALSA to Android. Each phone manufacturer (Samsung, Google, OnePlus) ships their own HAL for their specific audio chip. It exposes a standard API so the rest of Android doesn't need to care which chip is used.</p>
+
+  <h3>3. AudioFlinger</h3>
+  <p><strong>AudioFlinger</strong> is Android's audio server daemon (<code>/system/bin/audioserver</code>). It owns the HAL connection exclusively, mixes audio from all apps, applies system-level effects, and manages routing (speaker/BT/headphone).</p>
+  <div class="callout orange"><p><strong>Key insight:</strong> In <em>Shared mode</em>, your audio goes through AudioFlinger's mixer adding latency. In <em>Exclusive mode</em> (AAudio only), you bypass the mixer and talk almost directly to the HAL. This cuts latency from ~50ms to ~2ms.</p></div>
+
+  <h3>4. AAudio vs OpenSL ES</h3>
+  <p><strong>AAudio (API 26+):</strong> Google's modern low-latency API. In exclusive mode, gets a direct path to the HAL's DMA buffer. Latency as low as 2ms on a Pixel.</p>
+  <p><strong>OpenSL ES (API 9+):</strong> Khronos Group industry-standard C API. On Android always routes through AudioFlinger, so minimum latency ~20ms. Useful for broad compatibility.</p>
+
+  <h3>5. Oboe</h3>
+  <p>Google's C++ wrapper that automatically picks AAudio on Android 8+ and falls back to OpenSL ES on older devices. Also applies known device-specific workarounds (some Samsung phones have AAudio bugs &mdash; Oboe routes those to OpenSL ES automatically).</p>
+
+  <h3>6. FullDuplexStream</h3>
+  <p>Manages tricky synchronization between input and output streams. Maintains an internal FIFO queue and only calls <code>onBothStreamsReady()</code> when data is available on both sides. The 3-phase sync protocol handles the mic's startup head-start.</p>
+
+  <h3>7. DSP Chain</h3>
+  <pre><code>input float buffer
+    --> VolumeController::process()   [multiply all samples by volume]
+    --> for each sample:
+          Equalizer::process(sample)
+            --> lowBand  = BiquadFilter(LPF).process(sample)
+            --> highBand = BiquadFilter(HPF).process(sample)
+            --> midBand  = sample - low - high
+            --> out[i]   = low*lowGain + mid*midGain + high*highGain
+    --> write to output float buffer</code></pre>
+
+  <h2>Audio Thread Priorities</h2>
+  <table class="compare-table">
+    <tr><th>Thread</th><th>Priority</th><th>Notes</th></tr>
+    <tr><td>Audio callback (Oboe/AAudio)</td><td>Realtime (SCHED_FIFO)</td><td>Preempts everything. No blocking allowed.</td></tr>
+    <tr><td>AudioFlinger mixer</td><td>High</td><td>Runs in audio server process</td></tr>
+    <tr><td>Main UI thread</td><td>Normal</td><td>Can be preempted anytime</td></tr>
+    <tr><td>JNI calls from UI</td><td>Normal</td><td>Atomic flags used for cross-thread comm</td></tr>
+  </table>
+
+  <h2>Buffer / Latency Math</h2>
+  <pre><code>Buffer latency = frames / sampleRate
+               = 256 / 48000
+               = 5.3 ms per buffer
+
+Round-trip = input buffer + output buffer + HAL + conversion
+           ~= 5.3 + 5.3 + 1 + 1 = ~12 ms minimum
+
+Exclusive AAudio:  ~2-5 ms (one buffer, direct HAL)
+Shared AudioFlinger: ~20-50 ms (multiple mix cycles)</code></pre>
+
+  <h2>Sample Format: float vs int16</h2>
+  <table class="compare-table">
+    <tr><th>Format</th><th>Range</th><th>Bits</th><th>Usage</th></tr>
+    <tr><td>float32 (used here)</td><td>-1.0 to +1.0</td><td>32</td><td>DSP math &mdash; no overflow risk, more headroom</td></tr>
+    <tr><td>int16 (PCM)</td><td>-32768 to +32767</td><td>16</td><td>Storage/transmission &mdash; compact</td></tr>
+    <tr><td>int24</td><td>&plusmn;8M</td><td>24</td><td>Pro audio recording</td></tr>
+    <tr><td>int32</td><td>&plusmn;2.1B</td><td>32</td><td>Intermediate DSP calculations</td></tr>
+  </table>
+  <div class="analogy"><div class="analogy-label">Analogy</div><p>int16 is like counting on fingers &mdash; easy to store, but two big numbers overflow. float32 is scientific notation &mdash; represents tiny and huge values equally well. DSP math in float won't clip when multiple effects are chained.</p></div>
+
+  <h2>Frame vs Sample</h2>
+  <ul>
+    <li><strong>Sample</strong> = one number representing amplitude at one moment, for one channel.</li>
+    <li><strong>Frame</strong> = all channels at one moment. Stereo: 1 frame = 2 samples (L + R).</li>
+    <li><code>numSamples = numFrames &times; numChannels</code></li>
+  </ul>
+</div>
+
+<!-- ===== TAB 5: ALTERNATIVES ===== -->
+<div id="tab-alternatives" class="page">
+  <h1>Alternatives &amp; Trade-offs</h1>
+  <p>Every major technical choice in this project &mdash; and what could have been used instead.</p>
+
+  <h2>1. Audio Library: Oboe vs Alternatives</h2>
+  <table class="compare-table">
+    <tr><th>Library</th><th>Language</th><th>Latency</th><th>Android compat</th><th>Cross-platform</th><th>Notes</th></tr>
+    <tr><td><strong>Oboe (chosen)</strong></td><td>C++</td><td class="yes">2&ndash;5 ms</td><td class="yes">API 16+</td><td class="no">Android only</td><td>Best Android latency; auto AAudio/OpenSL ES fallback</td></tr>
+    <tr><td>AAudio direct</td><td>C</td><td class="yes">2&ndash;5 ms</td><td class="maybe">API 26+</td><td class="no">Android only</td><td>Same latency, no fallback, more boilerplate</td></tr>
+    <tr><td>OpenSL ES direct</td><td>C</td><td class="maybe">~20 ms</td><td class="yes">API 9+</td><td class="no">Android only</td><td>Complex API, higher latency</td></tr>
+    <tr><td>PortAudio</td><td>C</td><td class="maybe">~20&ndash;50 ms</td><td class="maybe">Partial</td><td class="yes">Win/Mac/Linux/iOS</td><td>Cross-platform but not optimized for Android</td></tr>
+    <tr><td>JUCE</td><td>C++</td><td class="maybe">~20 ms</td><td class="yes">Full</td><td class="yes">All platforms</td><td>Full audio framework, large dependency</td></tr>
+    <tr><td>AudioRecord (Java)</td><td>Java</td><td class="no">~50&ndash;100 ms</td><td class="yes">API 3+</td><td class="no">Android only</td><td>JVM GC pauses cause glitches in real-time use</td></tr>
+  </table>
+
+  <h2>2. EQ Filter Design: Biquad vs Alternatives</h2>
+  <table class="compare-table">
+    <tr><th>Filter Type</th><th>CPU Cost</th><th>Quality</th><th>Latency</th><th>Typical use</th></tr>
+    <tr><td><strong>Biquad IIR (chosen)</strong></td><td class="yes">Very low (5 ops/sample)</td><td class="yes">Good</td><td class="yes">Zero delay</td><td>EQ, crossover, shelving</td></tr>
+    <tr><td>FIR (convolution)</td><td class="no">High (N taps)</td><td class="yes">Excellent (linear phase)</td><td class="no">N/2 samples delay</td><td>Room correction, precision filtering</td></tr>
+    <tr><td>FFT-based EQ</td><td class="maybe">Medium (block processing)</td><td class="yes">Excellent</td><td class="no">Block-size delay</td><td>Graphic EQ with many bands</td></tr>
+    <tr><td>State-variable filter</td><td class="yes">Low</td><td class="yes">Good</td><td class="yes">Zero delay</td><td>Synths (easy cutoff/resonance sweep)</td></tr>
+  </table>
+  <div class="analogy"><div class="analogy-label">Why not FIR?</div><p>FIR filters need to look at many past samples to decide the current output &mdash; like reading a full paragraph to understand each word. Biquad IIR only looks at 2 past values. For live monitoring where every millisecond counts, IIR's zero group delay and near-zero CPU cost win decisively.</p></div>
+
+  <h2>3. Band-Split EQ Design vs Alternatives</h2>
+  <table class="compare-table">
+    <tr><th>Approach</th><th>Filters needed</th><th>Phase issues</th><th>Used here</th></tr>
+    <tr><td><strong>Complement split (LPF+HPF, mid by subtraction)</strong></td><td>2</td><td class="maybe">Some coloration at crossover</td><td class="yes">Yes</td></tr>
+    <tr><td>Bandpass per band</td><td>3</td><td class="maybe">Phase shift per band</td><td class="no">No</td></tr>
+    <tr><td>Linkwitz-Riley crossover</td><td>4+ (cascaded 2nd order)</td><td class="yes">All-pass combined</td><td class="no">No</td></tr>
+    <tr><td>Parametric EQ (peak/notch)</td><td>1 per band</td><td class="yes">Minimal</td><td class="no">No</td></tr>
+  </table>
+
+  <h2>4. Threading Model</h2>
+  <table class="compare-table">
+    <tr><th>Model</th><th>Latency</th><th>CPU use</th><th>Used here</th></tr>
+    <tr><td><strong>Interrupt/callback (chosen)</strong></td><td class="yes">Lowest</td><td class="yes">Zero when idle</td><td class="yes">Yes (Oboe callback)</td></tr>
+    <tr><td>Polling loop</td><td class="maybe">Medium</td><td class="no">100% core while active</td><td class="no">No</td></tr>
+    <tr><td>Java AudioRecord + thread</td><td class="no">High (GC jitter)</td><td class="maybe">Normal</td><td class="no">No</td></tr>
+  </table>
+
+  <h2>5. Volume Control: Linear vs Logarithmic</h2>
+  <p>This project uses <strong>linear gain</strong>. Production EQs use <strong>logarithmic (dB) scaling</strong> because human hearing is logarithmic:</p>
+  <pre><code><span class="cm">// Linear (this code):</span>
+output = input * mVolume;  <span class="cm">// mVolume 0.0 to 2.0</span>
+
+<span class="cm">// Log scale (perceptually correct):</span>
+<span class="ty">float</span> gainDb = slider * <span class="nu">40.0f</span> - <span class="nu">20.0f</span>;   <span class="cm">// -20 to +20 dB</span>
+<span class="ty">float</span> gain   = powf(<span class="nu">10.0f</span>, gainDb / <span class="nu">20.0f</span>);
+output = input * gain;</code></pre>
+  <p>A linear slider where 0&rarr;1 "feels" like most of the volume is crammed into the last 10% of travel. dB scaling feels natural. This is a simplification in the current implementation.</p>
+
+  <h2>6. Latency Measurement: Energy vs Cross-Correlation</h2>
+  <table class="compare-table">
+    <tr><th>Method</th><th>Accuracy</th><th>CPU</th><th>Noise rejection</th><th>Used here</th></tr>
+    <tr><td><strong>Energy threshold (chosen)</strong></td><td class="maybe">&plusmn;2&ndash;5 ms</td><td class="yes">Very low</td><td class="maybe">Medium</td><td class="yes">Yes</td></tr>
+    <tr><td>Cross-correlation</td><td class="yes">Sub-ms</td><td class="no">High (O(N&sup2;) or FFT)</td><td class="yes">Excellent</td><td class="no">No</td></tr>
+    <tr><td>MLS sequence + correlation</td><td class="yes">High</td><td class="maybe">Medium</td><td class="yes">Excellent</td><td class="no">No</td></tr>
+  </table>
+
+  <h2>7. Language Choice</h2>
+  <table class="compare-table">
+    <tr><th>Language</th><th>Audio perf</th><th>Dev speed</th><th>GC pauses</th><th>Use for</th></tr>
+    <tr><td><strong>C++ (DSP layer, chosen)</strong></td><td class="yes">Excellent</td><td class="no">Slower</td><td class="yes">None</td><td>Audio callbacks, DSP math</td></tr>
+    <tr><td>Kotlin/Java (UI layer, chosen)</td><td class="no">Poor for audio</td><td class="yes">Fast</td><td class="no">Yes (causes glitches)</td><td>UI, permissions, service lifecycle</td></tr>
+  </table>
+  <p>Correctly splits responsibilities: Java/Kotlin for Android lifecycle and UI, C++ for all real-time audio. JNI boundary is thin and crossed only from the UI thread (never from the audio thread).</p>
+</div>
+
+<!-- ===== TAB 6: INTERVIEW ===== -->
+<div id="tab-interview" class="page">
+  <h1>Interview Prep</h1>
+  <p>Low-level concepts, system design questions, and analogies for fast recall.</p>
+
+  <h2>DSP Fundamentals</h2>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is a biquad filter and why is it used in EQ?</div>
+    <div class="qa-a">
+      <p>A <strong>biquad (second-order IIR) filter</strong> implements the difference equation:</p>
+      <pre><code>y[n] = b0*x[n] + b1*x[n-1] + b2*x[n-2] - a1*y[n-1] - a2*y[n-2]</code></pre>
+      <p>Used in EQ because: (1) costs only ~5 multiplications per sample &mdash; extremely cheap; (2) configurable as LP, HP, bandpass, peak, shelving by choosing different coefficients; (3) zero group delay (IIR), suitable for real-time monitoring.</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is the difference between IIR and FIR filters?</div>
+    <div class="qa-a">
+      <p><strong>FIR:</strong> Output depends only on current and past <em>inputs</em>. Inherently stable. Linear phase possible. Requires many taps (N) for sharp cutoff.</p>
+      <p><strong>IIR:</strong> Output depends on past <em>outputs</em> too (feedback). Can be unstable. Non-linear phase. Achieves sharp cutoff with few terms (biquad = 5 coefficients).</p>
+      <div class="analogy"><div class="analogy-label">Analogy</div><p>FIR = averaging a moving window (needs a long window for precision). IIR = a spring (output remembers where it was). Springs are efficient but can oscillate (go unstable).</p></div>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is the Q factor in a filter?</div>
+    <div class="qa-a">
+      <p>Q = center frequency / bandwidth.</p>
+      <ul>
+        <li><strong>High Q (e.g., 10):</strong> Narrow bandwidth, resonant peak. Used for notch filters.</li>
+        <li><strong>Low Q (e.g., 0.5):</strong> Wide bandwidth, gentle roll-off. Used for shelving EQ.</li>
+        <li><strong>Q = 0.707 (1/&radic;2):</strong> Butterworth &mdash; maximally flat passband, no resonant peak.</li>
+      </ul>
+      <div class="analogy"><div class="analogy-label">Analogy</div><p>Q is the sharpness of a wine glass's ring. Crystal (high Q) rings at a pure, narrow pitch for long. Plastic cup (low Q) barely rings &mdash; wide and damped.</p></div>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is the Nyquist theorem?</div>
+    <div class="qa-a">
+      <p>To accurately represent a signal, you must sample at least twice its highest frequency. Human hearing tops out at ~20 kHz, so 40 kHz minimum &rarr; 44.1 kHz (CD) or 48 kHz (pro) gives headroom.</p>
+      <div class="analogy"><div class="analogy-label">Analogy</div><p>Photographing a spinning wheel: shoot slower than it spins and the wheel looks frozen or spinning backward (aliasing). Nyquist says shoot at 2&times; the speed of what you want to capture.</p></div>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">Explain Direct Form II Transposed &mdash; why use it?</div>
+    <div class="qa-a">
+      <p>Uses only 2 delay elements instead of 4 (vs Direct Form I), and operations are:</p>
+      <pre><code>output = b0*input + z1
+z1 = b1*input - a1*output + z2
+z2 = b2*input - a2*output</code></pre>
+      <p><strong>Advantages:</strong> Fewer registers needed. Better numerical precision. Pipeline-friendly &mdash; output computed first, then state updated.</p>
+    </div>
+  </div>
+
+  <h2>Android Audio Architecture</h2>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is AudioFlinger and why does it matter for latency?</div>
+    <div class="qa-a">
+      <p><strong>AudioFlinger</strong> is Android's audio server daemon. All audio passes through it for mixing, adding latency (one buffer-length minimum).</p>
+      <p>In <strong>AAudio Exclusive mode</strong>, the app bypasses AudioFlinger's mixer entirely &mdash; cutting latency from ~50ms to ~2ms. Downside: no other app can play audio simultaneously.</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">Why can't you use Java for the audio callback?</div>
+    <div class="qa-a">
+      <ul>
+        <li><strong>GC pauses:</strong> Java's garbage collector can pause execution for 1&ndash;50ms, causing audible glitches.</li>
+        <li><strong>JVM overhead:</strong> Virtual dispatch, bounds checking add latency per operation.</li>
+        <li><strong>Scheduling:</strong> Java threads can't easily achieve SCHED_FIFO (realtime) priority.</li>
+      </ul>
+      <p>C++ runs at OS realtime priority with no GC, direct memory access, and SIMD-optimizable loops.</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is the full-duplex sync problem?</div>
+    <div class="qa-a">
+      <p>Opening mic and speaker simultaneously doesn't guarantee they start at the same time. The mic typically starts earlier (needs to charge its circuit). If you naively copy input to output, the output buffer runs dry (glitch) or fills (overflow) as streams drift.</p>
+      <p>Oboe's <code>FullDuplexStream</code> uses a 3-phase sync protocol: Phase 1 drains input aggressively, Phase 2 skips one read to refill, Phase 3 achieves lock-step steady state.</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is JNI and how does the handle pattern work?</div>
+    <div class="qa-a">
+      <p><strong>JNI</strong> bridges Java and C/C++. Java declares methods as <code>native</code>, C++ implements them with name-mangled signatures.</p>
+      <p><strong>Handle pattern:</strong> C++ engine is allocated with <code>new</code>, pointer cast to <code>jlong</code>, stored in Java, passed back on every JNI call. C++ casts back: <code>reinterpret_cast&lt;LiveEffectEngine*&gt;(handle)</code>.</p>
+      <div class="analogy"><div class="analogy-label">Analogy</div><p>A coat-check ticket &mdash; Java holds the ticket number, C++ has the actual coat.</p></div>
+    </div>
+  </div>
+
+  <h2>C++ Specifics</h2>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">Why use std::atomic for the enabled flag in LatencyMeasurer?</div>
+    <div class="qa-a">
+      <p>The <code>mEnabled</code> flag is read by the audio callback thread and written by the UI thread (via JNI). Without <code>std::atomic</code>, this is a data race &mdash; undefined behavior in C++.</p>
+      <p><code>std::atomic&lt;bool&gt;</code> guarantees indivisible, cross-thread-visible reads/writes without a mutex. Cheaper than a mutex (typically compiles to a memory-barrier instruction on ARM).</p>
+      <p><strong>Why not a mutex?</strong> Mutexes can block. Blocking in the audio callback = glitch.</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is shared_ptr and why is it used for AudioStream?</div>
+    <div class="qa-a">
+      <p><code>std::shared_ptr</code> is a smart pointer that automatically deletes the managed object when the last reference goes out of scope. Oboe returns streams as <code>shared_ptr&lt;AudioStream&gt;</code> because both <code>LiveEffectEngine</code> and <code>FullDuplexPass</code> hold references. When both release it, the stream is destroyed automatically.</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What is int32_t and why use it instead of int?</div>
+    <div class="qa-a">
+      <p><code>int32_t</code> (from <code>&lt;cstdint&gt;</code>) is guaranteed to be exactly 32 bits on all platforms. Plain <code>int</code> is at least 16 bits but often 32 or 64 depending on compiler/platform.</p>
+      <p>In audio code, frame counts and buffer sizes must match exactly between C++ and hardware (which uses 32-bit quantities). Mismatches cause silent buffer overflows or truncation.</p>
+    </div>
+  </div>
+
+  <h2>System Design Questions</h2>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">How would you add a reverb effect to this project?</div>
+    <div class="qa-a">
+      <p>Reverb = many delayed, attenuated echoes summed. Schroeder reverb algorithm:</p>
+      <ul>
+        <li>4 parallel <strong>comb filters</strong> (delay lines with feedback): simulate parallel reflections</li>
+        <li>2 series <strong>all-pass filters</strong>: diffuse reflections to sound natural</li>
+      </ul>
+      <p>Steps: (1) Add <code>ReverbProcessor.h/.cpp</code> with pre-allocated delay line buffers, (2) Add as member to <code>FullDuplexPass</code>, (3) Insert after EQ stage in callback, (4) Add JNI bindings for room size/decay parameters.</p>
+      <p>Key constraint: delay line buffers must be pre-allocated (no <code>new</code> in the audio callback).</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">How would you make EQ parameters change smoothly without clicks?</div>
+    <div class="qa-a">
+      <p>Abrupt parameter changes cause <em>discontinuities</em> &mdash; audible as clicks/pops. Solution: <strong>parameter smoothing</strong> (exponential moving average):</p>
+      <pre><code><span class="cm">// Per sample in callback:</span>
+mSmoothedGain += (targetGain - mSmoothedGain) * <span class="nu">0.001f</span>;</code></pre>
+      <p>Ramps the gain toward target over ~1000 samples (~20ms at 48kHz). User hears a smooth fade, not a click.</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">What happens if the audio callback takes too long?</div>
+    <div class="qa-a">
+      <p>The output buffer runs dry &mdash; called an <strong>underrun</strong> (xrun). Hardware outputs silence or repeats last samples. Heard as pop/stutter. Oboe reports it via <code>onErrorBeforeClose()</code>.</p>
+      <p>Callback budget = buffer_size / sample_rate. For 256 frames at 48kHz: 256/48000 = 5.3ms. This project's DSP (biquad + volume) is ~5000 FLOPs per callback &mdash; completes in ~2&mu;s on modern ARM. Plenty of margin.</p>
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <div class="qa-q" onclick="toggleQA(this)">Why does the project use a Foreground Service?</div>
+    <div class="qa-a">
+      <p>Android 8.0+ kills background processes aggressively. A Foreground Service shows a persistent notification (required by policy) and prevents the OS from killing the process. Without it: audio stops when user presses home button.</p>
+      <p>The trade-off: must show a persistent notification. Users can see and dismiss it.</p>
+    </div>
+  </div>
+
+  <h2>Key Numbers to Remember</h2>
+  <div class="card-grid">
+    <div class="card"><h4>48,000 Hz</h4><p>Standard professional sample rate. Phone hardware standard. CD = 44,100 Hz.</p></div>
+    <div class="card"><h4>5 multiply-adds</h4><p>Cost of one biquad filter sample. Extremely cheap.</p></div>
+    <div class="card"><h4>2&ndash;5 ms</h4><p>AAudio exclusive latency on Pixel. OpenSL ES shared = ~50ms.</p></div>
+    <div class="card"><h4>300 Hz / 4 kHz</h4><p>EQ crossover frequencies: bass / mid / treble split points.</p></div>
+    <div class="card"><h4>0.707 = 1/&radic;2</h4><p>Butterworth Q &mdash; maximally flat. Default for transparent EQ.</p></div>
+    <div class="card"><h4>API 26 / Android 8</h4><p>Minimum for AAudio. Oboe falls back below this.</p></div>
+  </div>
+
+  <h2>Analogies Cheat Sheet</h2>
+  <table class="compare-table">
+    <tr><th>Concept</th><th>Analogy</th></tr>
+    <tr><td>Biquad z1, z2 state</td><td>A 2-slot short-term memory &mdash; the filter "remembers" the last 2 samples</td></tr>
+    <tr><td>Q factor</td><td>Crystal glass (high Q, sharp ring) vs plastic cup (low Q, dull thud)</td></tr>
+    <tr><td>Full duplex sync phases</td><td>Two runners starting a relay race &mdash; drain the head-start before they can run in sync</td></tr>
+    <tr><td>Exclusive vs shared mode</td><td>Renting an entire concert hall vs a shared rehearsal room</td></tr>
+    <tr><td>Nyquist / aliasing</td><td>Photographing a spinning wheel too slowly &mdash; it looks frozen or spinning backward</td></tr>
+    <tr><td>Audio callback constraint</td><td>A surgeon mid-operation &mdash; can't take a coffee break. Must finish, on time, every time.</td></tr>
+    <tr><td>JNI jlong handle</td><td>A coat-check ticket &mdash; Java holds the number, C++ has the actual coat</td></tr>
+    <tr><td>float vs int16</td><td>Scientific notation vs a 5-digit counter &mdash; float handles tiny and huge without overflow</td></tr>
+    <tr><td>Frame vs sample</td><td>A film frame (all pixels at one moment) vs one pixel's color value</td></tr>
+    <tr><td>Mid band = input - low - high</td><td>Separating white light into red + blue + (everything else = green)</td></tr>
+    <tr><td>IIR feedback</td><td>A spring &mdash; output "remembers" where it was, efficient but can oscillate</td></tr>
+  </table>
+</div>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleQA(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+</script>
+</body>
+</html>
